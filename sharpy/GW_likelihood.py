@@ -10,12 +10,15 @@ from sharpy.utils import TimeDelayFromEarthCenter, Masses2McQ, McQ2Masses,Greenw
 from sharpy.noise import load_data, generate_data
 
 
-jax.config.update("jax_enable_x64", True) 
+jax.config.update("jax_enable_x64", True)
 
 from ripplegw.waveforms import IMRPhenomD
 from ripplegw import ms_to_Mc_eta
 
 import sys
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 from astropy import constants as const
@@ -242,9 +245,9 @@ class GWNetwork:
         self.batched_detector = self.construct_batched_detectors()
 
         if self.injection_parameters is not None:
-            print("Injecting signal with parameters: ", self.injection_parameters)
+            logger.info("Injecting signal with parameters: %s", self.injection_parameters)
             self.batched_detector, self.snr = self.inject_signal_in_noise()
-            print("Injected signal with SNR: ", self.snr)
+            logger.info("Injected signal with SNR: %s", self.snr)
 
 
     def inject_signal_in_noise(self, ):

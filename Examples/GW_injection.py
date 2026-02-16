@@ -2,13 +2,18 @@
 import os
 import jax
 import jax.numpy as jnp
-from functools import partial 
 from functools import partial
-import time 
+from functools import partial
+import time
 from jax.scipy.special import logsumexp
 import numpy as np
 import sharpy
 import sharpy.PSDs
+import logging
+
+# Configure logging
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
 folder = "GW_injection_example"
  
 id = 0
@@ -118,6 +123,6 @@ fig.savefig(f"{folder}/{label}_corner.png")
 
 
 sampling_time = time.time()-start
-print("time = {}".format(sampling_time))
+logger.info("time = {}".format(sampling_time))
 
 

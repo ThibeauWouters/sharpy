@@ -1,13 +1,16 @@
 import jax
 from sharpy.utils import compute_mass_matrix
-import jax.numpy as jnp 
+import jax.numpy as jnp
 from jax import random
 from blackjax.mcmc import integrators
 import blackjax
-import numpy as np 
+import numpy as np
 from netket.jax import vmap_chunked
 import json
 import os
+import logging
+
+logger = logging.getLogger(__name__)
 
 def build_mass_matrix_fn(log_posterior):
     #build mass matrix function
@@ -287,7 +290,7 @@ def run_sharpy(log_likelihood,
         samples, log_weights, ess   = step_for(samples, beta_next, beta_prev,weights, resampling_key, mutation_key)
       
         if jnp.isnan(ess):
-            print("ESS is NaN, stopping SMC.")
+            logger.warning("ESS is NaN, stopping SMC.")
             return -1
 
         #Store SMC step results
@@ -298,7 +301,7 @@ def run_sharpy(log_likelihood,
         smc_dict[step]['beta']              = float(beta_next)
         beta_prev                           = beta_next
         step                               += 1
-        print("Completed step {}, beta = {:.4f}, ESS = {:.2f}, ".format(step, beta_next, ess, ), end = "\r", flush = True)
+        logger.info("Completed step %d, beta = %.4f, ESS = %.2f", step, beta_next, ess)
 
 
     #compute evidence and draw iid samples using rejection sampling
